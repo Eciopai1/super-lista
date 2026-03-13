@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#2d2a26">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Lista de compras simples e elegante">
+  <title>Mercado — Lista de Compras</title>
+
+  <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIk1lcmNhZG8g4oCUIExpc3RhIGRlIENvbXByYXMiLAogICJzaG9ydF9uYW1lIjogIk1lcmNhZG8iLAogICJzdGFydF91cmwiOiAiLiIsCiAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsCiAgImJhY2tncm91bmRfY29sb3IiOiAiI2Y1ZjJlZCIsCiAgInRoZW1lX2NvbG9yIjogIiMyZDJhMjYiLAogICJpY29ucyI6IFsKICAgIHsKICAgICAgInNyYyI6ICJkYXRhOmltYWdlL3N2Zyt4bWwsJTNDc3ZnIHhtbG5zPSdodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2Zycgdmlld0JveD0nMCAwIDE5MiAxOTInJTNFJTNDcmVjdCB3aWR0aD0nMTkyJyBoZWlnaHQ9JzE5MicgZmlsbD0nJTIzMmQyYTI2Jy8lM0UlM0N0ZXh0IHg9JzUwJScgeT0nNTUlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmb250LXNpemU9JzEyMCcgZmlsbD0nJTI0ZTZjNTQ3JyUzRfCfjaYlM0MvdGV4dCUzRSUzQy9zdmclM0UiLAogICAgICAic2l6ZXMiOiAiMTkyeDE5MiIsCiAgICAgICJ0eXBlIjogImltYWdlL3N2Zyt4bWwiCiAgICB9CiAgXQp9">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600;9..144,800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #f5f2ed;
+      --bg-warm: #ede8df;
+      --surface: #ffffff;
+      --surface-dim: #e8e3da;
+      --accent: #d4763a;
+      --accent-soft: #e8a872;
+      --accent-dark: #b85e28;
+      --green: #5a8a5c;
+      --green-soft: #7db37f;
+      --text-primary: #2d2a26;
+      --text-secondary: #6b6560;
+      --text-muted: #9c9590;
+      --shadow-sm: 0 1px 3px rgba(45,42,38,0.06), 0 1px 2px rgba(45,42,38,0.04);
+      --shadow-md: 0 4px 12px rgba(45,42,38,0.08), 0 2px 4px rgba(45,42,38,0.04);
+      --shadow-lg: 0 12px 32px rgba(45,42,38,0.12);
+      --radius: 14px;
+      --radius-sm: 8px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.025;
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    .header {
+      background: var(--text-primary);
+      padding: 24px 20px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::after {
+      content: '';
+      position: absolute;
+      top: -60%;
+      right: -20%;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+      opacity: 0.15;
+      border-radius: 50%;
+    }
+
+    .header-inner {
+      max-width: 480px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .header h1 {
+      font-family: 'Fraunces', serif;
+      font-weight: 800;
+      font-size: 1.75rem;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+
+    .header h1 span {
+      color: var(--accent-soft);
+    }
+
+    .header-stats {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    .header-stats strong {
+      color: var(--accent-soft);
+      font-weight: 600;
+    }
+
+    .btn-clear {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: rgba(255,255,255,0.7);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.75rem;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .btn-clear:hover {
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+    }
+
+    .btn-clear:active {
+      transform: scale(0.96);
+    }
+
+    .main {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 20px 16px 220px;
+    }
+
+    .progress-bar {
+      background: var(--surface-dim);
+      border-radius: 100px;
+      height: 6px;
+      margin-bottom: 24px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--green), var(--green-soft));
+      border-radius: 100px;
+      transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+    }
+
+    .progress-fill::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: -2px;
+      width: 10px;
+      height: 10px;
+      background: var(--green-soft);
+      border-radius: 50%;
+      box-shadow: 0 0 8px rgba(90,138,92,0.4);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .progress-fill.active::after {
+      opacity: 1;
+    }
+
+    .category {
+      margin-bottom: 24px;
+      animation: fadeUp 0.5s ease both;
+    }
+
+    .category:nth-child(2) { animation-delay: 0.05s; }
+    .category:nth-child(3) { animation-delay: 0.1s; }
+    .category:nth-child(4) { animation-delay: 0.15s; }
+    .category:nth-child(5) { animation-delay: 0.2s; }
+    .category:nth-child(6) { animation-delay: 0.25s; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-left: 2px;
+    }
+
+    .category-icon {
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      background: var(--surface);
+      border-radius: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .category-name {
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.01em;
+    }
+
+    .category-count {
+      margin-left: auto;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-dim);
+      padding: 2px 8px;
+      border-radius: 100px;
+    }
+
+    .items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .item {
+      background: var(--surface);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: all 0.25s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      position: relative;
+      overflow: hidden;
+      animation: itemIn 0.35s ease both;
+    }
+
+    @keyframes itemIn {
+      from { opacity: 0; transform: translateX(-12px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .item:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .item:active {
+      transform: scale(0.98);
+    }
+
+    .item.checked {
+      opacity: 0.55;
+    }
+
+    .item.checked .item-name {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .item.removing {
+      animation: itemOut 0.3s ease forwards;
+    }
+
+    @keyframes itemOut {
+      to { opacity: 0; transform: translateX(40px) scale(0.9); height: 0; padding: 0; margin: 0; }
+    }
+
+    .checkbox {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--surface-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+    }
+
+    .item.checked .checkbox {
+      background: var(--green);
+      border-color: var(--green);
+      transform: scale(1.05);
+    }
+
+    .checkbox svg {
+      width: 12px;
+      height: 12px;
+      opacity: 0;
+      transform: scale(0);
+      transition: all 0.2s ease;
+    }
+
+    .item.checked .checkbox svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .item .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--green-soft);
+      opacity: 0.2;
+      transform: scale(0);
+      animation: ripple 0.5s ease-out;
+      pointer-events: none;
+    }
+
+    @keyframes ripple {
+      to { transform: scale(3); opacity: 0; }
+    }
+
+    .item-name {
+      font-size: 0.9rem;
+      font-weight: 500;
+      flex: 1;
+      transition: all 0.3s ease;
+    }
+
+    .item-qty {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(212, 118, 58, 0.08);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .item-delete {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: all 0.2s ease;
+      font-size: 1rem;
+    }
+
+    .item:hover .item-delete,
+    .item.checked .item-delete {
+      opacity: 1;
+    }
+
+    .item-delete:hover {
+      background: rgba(180,60,60,0.08);
+      color: #b43c3c;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      animation: fadeUp 0.5s ease;
+    }
+
+    .empty-icon {
+      font-size: 3rem;
+      margin-bottom: 12px;
+      opacity: 0.6;
+    }
+
+    .empty-state h3 {
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .empty-state p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Input area */
+    .input-area {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--surface-dim);
+      padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+      box-shadow: 0 -4px 20px rgba(45,42,38,0.08);
+      z-index: 100;
+    }
+
+    .input-inner {
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+    }
+
+    .input-fields {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      border: 2px solid var(--surface-dim);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      outline: none;
+      transition: border-color 0.2s ease;
+      background: var(--bg);
+      color: var(--text-primary);
+      -webkit-appearance: none;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    select:focus {
+      border-color: var(--accent);
+    }
+
+    .input-name {
+      flex: 1;
+    }
+
+    .input-qty {
+      width: 64px;
+      text-align: center;
+    }
+
+    .input-category {
+      flex: 1;
+      font-size: 0.8rem;
+      padding: 8px 10px;
+    }
+
+    .btn-add {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius);
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-size: 1.5rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 4px 12px rgba(212,118,58,0.3);
+      align-self: flex-end;
+      flex-shrink: 0;
+    }
+
+    .btn-add:hover {
+      background: var(--accent-dark);
+      transform: scale(1.05);
+      box-shadow: 0 6px 16px rgba(212,118,58,0.4);
+    }
+
+    .btn-add:active {
+      transform: scale(0.92);
+    }
+
+    /* Autocomplete dropdown */
+    .autocomplete-wrapper {
+      position: relative;
+      flex: 1;
+    }
+
+    .autocomplete-wrapper input {
+      width: 100%;
+    }
+
+    .autocomplete-dropdown {
+      position: absolute;
+      bottom: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--surface-dim);
+      max-height: 220px;
+      overflow-y: auto;
+      display: none;
+      z-index: 200;
+      animation: dropIn 0.2s ease;
+    }
+
+    @keyframes dropIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .autocomplete-dropdown.open {
+      display: block;
+    }
+
+    .autocomplete-item {
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+      border-bottom: 1px solid var(--bg);
+    }
+
+    .autocomplete-item:last-child {
+      border-bottom: none;
+    }
+
+    .autocomplete-item:hover,
+    .autocomplete-item.active {
+      background: var(--bg-warm);
+    }
+
+    .autocomplete-item-icon {
+      font-size: 1rem;
+      width: 24px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .autocomplete-item-text {
+      flex: 1;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .autocomplete-item-text mark {
+      background: rgba(212, 118, 58, 0.15);
+      color: var(--accent-dark);
+      border-radius: 2px;
+      padding: 0 1px;
+      font-weight: 600;
+    }
+
+    .autocomplete-item-cat {
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg);
+      padding: 2px 7px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+
+    .autocomplete-hint {
+      padding: 8px 14px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-align: center;
+      border-top: 1px solid var(--bg);
+      background: var(--bg);
+      font-style: italic;
+    }
+
+    /* Scrollbar */
+    .autocomplete-dropdown::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .autocomplete-dropdown::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .autocomplete-dropdown::-webkit-scrollbar-thumb {
+      background: var(--surface-dim);
+      border-radius: 4px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: var(--text-primary);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 500;
+      z-index: 200;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: var(--shadow-lg);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .confetti-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 150;
+      overflow: hidden;
+    }
+
+    .confetti {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      animation: confettiFall 1.5s ease-out forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { opacity: 1; transform: translateY(0) rotate(0deg); }
+      100% { opacity: 0; transform: translateY(100vh) rotate(720deg); }
+    }
+
+    @media (min-width: 520px) {
+      .header { padding: 28px 24px 32px; }
+      .main { padding: 24px 20px 220px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toast" id="toast"></div>
+  <div class="confetti-container" id="confetti"></div>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-top">
+        <h1>Mercado<span>.</span></h1>
+        <button class="btn-clear" onclick="clearChecked()">Limpar feitos</button>
+      </div>
+      <div class="header-stats" id="stats">Sua lista está vazia</div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div id="categoriesContainer"></div>
+  </main>
+
+  <div class="input-area">
+    <div class="input-inner">
+      <div class="input-fields">
+        <div class="autocomplete-wrapper">
+          <input type="text" class="input-name" id="inputName" placeholder="O que você precisa?" autocomplete="off">
+          <div class="autocomplete-dropdown" id="autocompleteDropdown"></div>
+        </div>
+        <div class="input-row">
+          <input type="number" class="input-qty" id="inputQty" placeholder="Qtd" min="1" value="1">
+          <select class="input-category" id="inputCategory">
+            <option value="frutas">🍎 Frutas</option>
+            <option value="verduras">🥬 Verduras</option>
+            <option value="laticinios">🧀 Laticínios</option>
+            <option value="carnes">🥩 Carnes</option>
+            <option value="padaria">🍞 Padaria</option>
+            <option value="bebidas">🥤 Bebidas</option>
+            <option value="limpeza">🧹 Limpeza</option>
+            <option value="higiene">🧴 Higiene</option>
+            <option value="congelados">🧊 Congelados</option>
+            <option value="outros">📦 Outros</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn-add" onclick="addItem()" title="Adicionar item">+</button>
+    </div>
+  </div>
+
+<script>
+const CATEGORIES = {
+  frutas:     { name: 'Frutas e Verduras', icon: '🍎', order: 1 },
+  verduras:   { name: 'Verduras e Legumes', icon: '🥬', order: 2 },
+  laticinios: { name: 'Laticínios', icon: '🧀', order: 3 },
+  carnes:     { name: 'Carnes e Peixes', icon: '🥩', order: 4 },
+  padaria:    { name: 'Padaria', icon: '🍞', order: 5 },
+  bebidas:    { name: 'Bebidas', icon: '🥤', order: 6 },
+  limpeza:    { name: 'Limpeza', icon: '🧹', order: 7 },
+  higiene:    { name: 'Higiene', icon: '🧴', order: 8 },
+  congelados: { name: 'Congelados', icon: '🧊', order: 9 },
+  outros:     { name: 'Outros', icon: '📦', order: 10 }
+};
+
+// Product database with categories
+const PRODUCT_DB = [
+  // Frutas
+  { name: 'Maçã', cat: 'frutas' },
+  { name: 'Banana', cat: 'frutas' },
+  { name: 'Laranja', cat: 'frutas' },
+  { name: 'Limão', cat: 'frutas' },
+  { name: 'Mamão', cat: 'frutas' },
+  { name: 'Abacaxi', cat: 'frutas' },
+  { name: 'Uva', cat: 'frutas' },
+  { name: 'Morango', cat: 'frutas' },
+  { name: 'Manga', cat: 'frutas' },
+  { name: 'Melancia', cat: 'frutas' },
+  { name: 'Melão', cat: 'frutas' },
+  { name: 'Pera', cat: 'frutas' },
+  { name: 'Kiwi', cat: 'frutas' },
+  { name: 'Abacate', cat: 'frutas' },
+  { name: 'Goiaba', cat: 'frutas' },
+  { name: 'Maracujá', cat: 'frutas' },
+  { name: 'Coco', cat: 'frutas' },
+  { name: 'Acerola', cat: 'frutas' },
+  { name: 'Carambola', cat: 'frutas' },
+  { name: 'Jaca', cat: 'frutas' },
+  { name: 'Tangerina', cat: 'frutas' },
+  { name: 'Caqui', cat: 'frutas' },
+  { name: 'Framboesa', cat: 'frutas' },
+  { name: 'Amora', cat: 'frutas' },
+  { name: 'Cereja', cat: 'frutas' },
+  { name: 'Pêssego', cat: 'frutas' },
+  { name: 'Nectarina', cat: 'frutas' },
+  { name: 'Pitaya', cat: 'frutas' },
+  { name: 'Açaí', cat: 'frutas' },
+
+  // Verduras
+  { name: 'Alface', cat: 'verduras' },
+  { name: 'Tomate', cat: 'verduras' },
+  { name: 'Cebola', cat: 'verduras' },
+  { name: 'Alho', cat: 'verduras' },
+  { name: 'Batata', cat: 'verduras' },
+  { name: 'Cenoura', cat: 'verduras' },
+  { name: 'Brócolis', cat: 'verduras' },
+  { name: 'Couve-flor', cat: 'verduras' },
+  { name: 'Espinafre', cat: 'verduras' },
+  { name: 'Rúcula', cat: 'verduras' },
+  { name: 'Agrião', cat: 'verduras' },
+  { name: 'Cebolinha', cat: 'verduras' },
+  { name: 'Salsinha', cat: 'verduras' },
+  { name: 'Manjericão', cat: 'verduras' },
+  { name: 'Coentro', cat: 'verduras' },
+  { name: 'Pimentão', cat: 'verduras' },
+  { name: 'Chuchu', cat: 'verduras' },
+  { name: 'Abobrinha', cat: 'verduras' },
+  { name: 'Berinjela', cat: 'verduras' },
+  { name: 'Beterraba', cat: 'verduras' },
+  { name: 'Repolho', cat: 'verduras' },
+  { name: 'Pepino', cat: 'verduras' },
+  { name: 'Milho', cat: 'verduras' },
+  { name: 'Ervilha', cat: 'verduras' },
+  { name: 'Vagem', cat: 'verduras' },
+  { name: 'Inhame', cat: 'verduras' },
+  { name: 'Mandioca', cat: 'verduras' },
+  { name: 'Batata-doce', cat: 'verduras' },
+  { name: 'Alcachofra', cat: 'verduras' },
+  { name: 'Aspargo', cat: 'verduras' },
+  { name: 'Nabo', cat: 'verduras' },
+  { name: 'Rabanete', cat: 'verduras' },
+  { name: 'Quiabo', cat: 'verduras' },
+  { name: 'Maxixe', cat: 'verduras' },
+  { name: 'Couve', cat: 'verduras' },
+  { name: 'Almeirão', cat: 'verduras' },
+  { name: 'Escarola', cat: 'verduras' },
+  { name: 'Acelga', cat: 'verduras' },
+  { name: 'Palmito', cat: 'verduras' },
+  { name: 'Cogumelo', cat: 'verduras' },
+  { name: 'Champignon', cat: 'verduras' },
+
+  // Laticínios
+  { name: 'Leite', cat: 'laticinios' },
+  { name: 'Leite integral', cat: 'laticinios' },
+  { name: 'Leite desnatado', cat: 'laticinios' },
+  { name: 'Leite sem lactose', cat: 'laticinios' },
+  { name: 'Queijo mussarela', cat: 'laticinios' },
+  { name: 'Queijo prato', cat: 'laticinios' },
+  { name: 'Queijo minas', cat: 'laticinios' },
+  { name: 'Queijo parmesão', cat: 'laticinios' },
+  { name: 'Queijo cottage', cat: 'laticinios' },
+  { name: 'Queijo coalho', cat: 'laticinios' },
+  { name: 'Requeijão', cat: 'laticinios' },
+  { name: 'Iogurte natural', cat: 'laticinios' },
+  { name: 'Iogurte grego', cat: 'laticinios' },
+  { name: 'Iogurte com frutas', cat: 'laticinios' },
+  { name: 'Manteiga', cat: 'laticinios' },
+  { name: 'Margarina', cat: 'laticinios' },
+  { name: 'Creme de leite', cat: 'laticinios' },
+  { name: 'Leite condensado', cat: 'laticinios' },
+  { name: 'Nata', cat: 'laticinios' },
+  { name: 'Chantilly', cat: 'laticinios' },
+  { name: 'Bebida láctea', cat: 'laticinios' },
+  { name: 'Ricota', cat: 'laticinios' },
+  { name: 'Cream cheese', cat: 'laticinios' },
+  { name: 'Queijo ralado', cat: 'laticinios' },
+  { name: 'Ovos', cat: 'laticinios' },
+  { name: 'Ovos caipira', cat: 'laticinios' },
+
+  // Carnes
+  { name: 'Carne moída', cat: 'carnes' },
+  { name: 'Patinho', cat: 'carnes' },
+  { name: 'Alcatra', cat: 'carnes' },
+  { name: 'Contrafilé', cat: 'carnes' },
+  { name: 'Filé mignon', cat: 'carnes' },
+  { name: 'Coxão mole', cat: 'carnes' },
+  { name: 'Coxão duro', cat: 'carnes' },
+  { name: 'Músculo', cat: 'carnes' },
+  { name: 'Costela', cat: 'carnes' },
+  { name: 'Lagarto', cat: 'carnes' },
+  { name: 'Acém', cat: 'carnes' },
+  { name: 'Peito de frango', cat: 'carnes' },
+  { name: 'Coxa de frango', cat: 'carnes' },
+  { name: 'Sobrecoxa', cat: 'carnes' },
+  { name: 'Asa de frango', cat: 'carnes' },
+  { name: 'Frango inteiro', cat: 'carnes' },
+  { name: 'Linguiça toscana', cat: 'carnes' },
+  { name: 'Linguiça calabresa', cat: 'carnes' },
+  { name: 'Salsicha', cat: 'carnes' },
+  { name: 'Bacon', cat: 'carnes' },
+  { name: 'Presunto', cat: 'carnes' },
+  { name: 'Mortadela', cat: 'carnes' },
+  { name: 'Salame', cat: 'carnes' },
+  { name: 'Peito de peru', cat: 'carnes' },
+  { name: 'Pernil', cat: 'carnes' },
+  { name: 'Lombo', cat: 'carnes' },
+  { name: 'Toucinho', cat: 'carnes' },
+  { name: 'Costela suína', cat: 'carnes' },
+  { name: 'Filé de tilápia', cat: 'carnes' },
+  { name: 'Salmão', cat: 'carnes' },
+  { name: 'Bacalhau', cat: 'carnes' },
+  { name: 'Camarão', cat: 'carnes' },
+  { name: 'Lula', cat: 'carnes' },
+  { name: 'Polvo', cat: 'carnes' },
+  { name: 'Sardinha', cat: 'carnes' },
+  { name: 'Atum', cat: 'carnes' },
+  { name: 'Lata de atum', cat: 'carnes' },
+  { name: 'Carne seca', cat: 'carnes' },
+  { name: 'Charque', cat: 'carnes' },
+
+  // Padaria
+  { name: 'Pão de forma', cat: 'padaria' },
+  { name: 'Pão francês', cat: 'padaria' },
+  { name: 'Pão integral', cat: 'padaria' },
+  { name: 'Pão de centeio', cat: 'padaria' },
+  { name: 'Pão de queijo', cat: 'padaria' },
+  { name: 'Pão doce', cat: 'padaria' },
+  { name: 'Pão sírio', cat: 'padaria' },
+  { name: 'Pão italiano', cat: 'padaria' },
+  { name: 'Croissant', cat: 'padaria' },
+  { name: 'Baguete', cat: 'padaria' },
+  { name: 'Torrada', cat: 'padaria' },
+  { name: 'Biscoito cream cracker', cat: 'padaria' },
+  { name: 'Biscoito recheado', cat: 'padaria' },
+  { name: 'Bolo', cat: 'padaria' },
+  { name: 'Rosquinha', cat: 'padaria' },
+  { name: 'Sonho', cat: 'padaria' },
+  { name: 'Coxinha', cat: 'padaria' },
+  { name: 'Esfiha', cat: 'padaria' },
+  { name: 'Folhado', cat: 'padaria' },
+  { name: 'Mel', cat: 'padaria' },
+  { name: 'Geleia', cat: 'padaria' },
+  { name: 'Cereal matinal', cat: 'padaria' },
+  { name: 'Aveia', cat: 'padaria' },
+  { name: 'Granola', cat: 'padaria' },
+  { name: 'Farinha de trigo', cat: 'padaria' },
+  { name: 'Fermento biológico', cat: 'padaria' },
+  { name: 'Fermento em pó', cat: 'padaria' },
+  { name: 'Polvilho', cat: 'padaria' },
+  { name: 'Mandioca frita', cat: 'padaria' },
+
+  // Bebidas
+  { name: 'Água mineral', cat: 'bebidas' },
+  { name: 'Água com gás', cat: 'bebidas' },
+  { name: 'Refrigerante', cat: 'bebidas' },
+  { name: 'Coca-Cola', cat: 'bebidas' },
+  { name: 'Guaraná', cat: 'bebidas' },
+  { name: 'Suco de laranja', cat: 'bebidas' },
+  { name: 'Suco de uva', cat: 'bebidas' },
+  { name: 'Suco de maracujá', cat: 'bebidas' },
+  { name: 'Suco integral', cat: 'bebidas' },
+  { name: 'Néctar', cat: 'bebidas' },
+  { name: 'Cerveja', cat: 'bebidas' },
+  { name: 'Vinho', cat: 'bebidas' },
+  { name: 'Vodka', cat: 'bebidas' },
+  { name: 'Whisky', cat: 'bebidas' },
+  { name: 'Café', cat: 'bebidas' },
+  { name: 'Café em pó', cat: 'bebidas' },
+  { name: 'Café solúvel', cat: 'bebidas' },
+  { name: 'Chá', cat: 'bebidas' },
+  { name: 'Chá verde', cat: 'bebidas' },
+  { name: 'Achocolatado', cat: 'bebidas' },
+  { name: 'Leite de coco', cat: 'bebidas' },
+  { name: 'Leite de amêndoas', cat: 'bebidas' },
+  { name: 'Leite de aveia', cat: 'bebidas' },
+  { name: 'Isotônico', cat: 'bebidas' },
+  { name: 'Energético', cat: 'bebidas' },
+  { name: 'Água de coco', cat: 'bebidas' },
+  { name: 'Cappuccino', cat: 'bebidas' },
+
+  // Limpeza
+  { name: 'Sabão em pó', cat: 'limpeza' },
+  { name: 'Sabão líquido', cat: 'limpeza' },
+  { name: 'Detergente', cat: 'limpeza' },
+  { name: 'Amaciante', cat: 'limpeza' },
+  { name: 'Água sanitária', cat: 'limpeza' },
+  { name: 'Desinfetante', cat: 'limpeza' },
+  { name: 'Limpador multiuso', cat: 'limpeza' },
+  { name: 'Esponja', cat: 'limpeza' },
+  { name: 'Bucha de louça', cat: 'limpeza' },
+  { name: 'Saco de lixo', cat: 'limpeza' },
+  { name: 'Vassoura', cat: 'limpeza' },
+  { name: 'Rodo', cat: 'limpeza' },
+  { name: 'Pano de chão', cat: 'limpeza' },
+  { name: 'Papel toalha', cat: 'limpeza' },
+  { name: 'Papel higiênico', cat: 'limpeza' },
+  { name: 'Guardanapo', cat: 'limpeza' },
+  { name: 'Alvejante', cat: 'limpeza' },
+  { name: 'Tira manchas', cat: 'limpeza' },
+  { name: 'Lustra móveis', cat: 'limpeza' },
+  { name: 'Limpa vidros', cat: 'limpeza' },
+  { name: 'Inseticida', cat: 'limpeza' },
+  { name: 'Desentupidor', cat: 'limpeza' },
+  { name: 'Pano multiuso', cat: 'limpeza' },
+  { name: 'Flanelas', cat: 'limpeza' },
+  { name: 'Luvas de limpeza', cat: 'limpeza' },
+  { name: 'Limpador de banheiro', cat: 'limpeza' },
+
+  // Higiene
+  { name: 'Sabonete', cat: 'higiene' },
+  { name: 'Shampoo', cat: 'higiene' },
+  { name: 'Condicionador', cat: 'higiene' },
+  { name: 'Creme dental', cat: 'higiene' },
+  { name: 'Escova de dente', cat: 'higiene' },
+  { name: 'Desodorante', cat: 'higiene' },
+  { name: 'Cotonete', cat: 'higiene' },
+  { name: 'Algodão', cat: 'higiene' },
+  { name: 'Absorvente', cat: 'higiene' },
+  { name: 'Lenço umedecido', cat: 'higiene' },
+  { name: 'Protetor solar', cat: 'higiene' },
+  { name: 'Hidratante', cat: 'higiene' },
+  { name: 'Perfume', cat: 'higiene' },
+  { name: 'Lâmina de barbear', cat: 'higiene' },
+  { name: 'Sabonete líquido', cat: 'higiene' },
+  { name: 'Enxaguante bucal', cat: 'higiene' },
+  { name: 'Fio dental', cat: 'higiene' },
+  { name: 'Papel higiênico', cat: 'higiene' },
+  { name: 'Gel de cabelo', cat: 'higiene' },
+  { name: 'Máscara capilar', cat: 'higiene' },
+  { name: 'Pomada', cat: 'higiene' },
+  { name: 'Sabonete íntimo', cat: 'higiene' },
+  { name: 'Pente', cat: 'higiene' },
+  { name: 'Escova de cabelo', cat: 'higiene' },
+  { name: 'Bandeja de ovo', cat: 'outros' },
+
+  // Congelados
+  { name: 'Pizza congelada', cat: 'congelados' },
+  { name: 'Lasanha congelada', cat: 'congelados' },
+  { name: 'Hambúrguer congelado', cat: 'congelados' },
+  { name: 'Nuggets', cat: 'congelados' },
+  { name: 'Batata frita congelada', cat: 'congelados' },
+  { name: 'Sorvete', cat: 'congelados' },
+  { name: 'Açaí congelado', cat: 'congelados' },
+  { name: 'Pão de queijo congelado', cat: 'congelados' },
+  { name: 'Esfiha congelada', cat: 'congelados' },
+  { name: 'Legumes congelados', cat: 'congelados' },
+  { name: 'Ervilha congelada', cat: 'congelados' },
+  { name: 'Milho congelado', cat: 'congelados' },
+  { name: 'Polpa de fruta', cat: 'congelados' },
+  { name: 'Picolé', cat: 'congelados' },
+  { name: 'Massa de pastel', cat: 'congelados' },
+  { name: 'Torta congelada', cat: 'congelados' },
+  { name: 'Peixe congelado', cat: 'congelados' },
+  { name: 'Camarão congelado', cat: 'congelados' },
+
+  // Outros
+  { name: 'Arroz', cat: 'outros' },
+  { name: 'Feijão', cat: 'outros' },
+  { name: 'Feijão carioca', cat: 'outros' },
+  { name: 'Feijão preto', cat: 'outros' },
+  { name: 'Macarrão', cat: 'outros' },
+  { name: 'Macarrão espaguete', cat: 'outros' },
+  { name: 'Macarrão penne', cat: 'outros' },
+  { name: 'Molho de tomate', cat: 'outros' },
+  { name: 'Extrato de tomate', cat: 'outros' },
+  { name: 'Ketchup', cat: 'outros' },
+  { name: 'Maionese', cat: 'outros' },
+  { name: 'Mostarda', cat: 'outros' },
+  { name: 'Azeite', cat: 'outros' },
+  { name: 'Óleo de soja', cat: 'outros' },
+  { name: 'Vinagre', cat: 'outros' },
+  { name: 'Sal', cat: 'outros' },
+  { name: 'Açúcar', cat: 'outros' },
+  { name: 'Açúcar demerara', cat: 'outros' },
+  { name: 'Adoçante', cat: 'outros' },
+  { name: 'Tempero pronto', cat: 'outros' },
+  { name: 'Caldo de galinha', cat: 'outros' },
+  { name: 'Pimenta', cat: 'outros' },
+  { name: 'Pimenta do reino', cat: 'outros' },
+  { name: 'Orégano', cat: 'outros' },
+  { name: 'Canela', cat: 'outros' },
+  { name: 'Cominho', cat: 'outros' },
+  { name: 'Louro', cat: 'outros' },
+  { name: 'Colorau', cat: 'outros' },
+  { name: 'Cuscuz', cat: 'outros' },
+  { name: 'Farinha de mandioca', cat: 'outros' },
+  { name: 'Farinha de rosca', cat: 'outros' },
+  { name: 'Leite de coco', cat: 'outros' },
+  { name: 'Coco ralado', cat: 'outros' },
+  { name: 'Chocolate em pó', cat: 'outros' },
+  { name: 'Chocolate barra', cat: 'outros' },
+  { name: 'Bala', cat: 'outros' },
+  { name: 'Chiclete', cat: 'outros' },
+  { name: 'Pipoca', cat: 'outros' },
+  { name: 'Amendoim', cat: 'outros' },
+  { name: 'Castanha de caju', cat: 'outros' },
+  { name: 'Nozes', cat: 'outros' },
+  { name: 'Amêndoas', cat: 'outros' },
+  { name: 'Ervilha em lata', cat: 'outros' },
+  { name: 'Milho em lata', cat: 'outros' },
+  { name: 'Sardinha em lata', cat: 'outros' },
+  { name: 'Especiarias', cat: 'outros' },
+  { name: 'Shoyu', cat: 'outros' },
+  { name: 'Gergelim', cat: 'outros' },
+  { name: 'Chia', cat: 'outros' },
+  { name: 'Linhaça', cat: 'outros' },
+  { name: 'Whey protein', cat: 'outros' },
+  { name: 'Barra de cereal', cat: 'outros' },
+  { name: 'Gelatina', cat: 'outros' },
+  { name: 'Pudim', cat: 'outros' },
+  { name: 'Cravo', cat: 'outros' },
+  { name: 'Cacau em pó', cat: 'outros' },
+];
+
+let items = JSON.parse(localStorage.getItem('mercado-items') || '[]');
+let activeIndex = -1;
+let filteredSuggestions = [];
+
+// Autocomplete elements
+const inputName = document.getElementById('inputName');
+const dropdown = document.getElementById('autocompleteDropdown');
+const inputCategory = document.getElementById('inputCategory');
+
+function save() {
+  localStorage.setItem('mercado-items', JSON.stringify(items));
+  render();
+}
+
+function addItem() {
+  const name = inputName.value.trim();
+  if (!name) {
+    inputName.focus();
+    showToast('Digite o nome do item');
+    return;
+  }
+
+  items.push({
+    id: Date.now(),
+    name: name,
+    qty: parseInt(document.getElementById('inputQty').value) || 1,
+    category: inputCategory.value,
+    checked: false,
+    createdAt: Date.now()
+  });
+
+  inputName.value = '';
+  document.getElementById('inputQty').value = '1';
+  closeDropdown();
+  inputName.focus();
+  save();
+}
+
+function toggleItem(id, event) {
+  const item = items.find(i => i.id === id);
+  if (!item) return;
+
+  if (event) {
+    const el = event.currentTarget;
+    const ripple = document.createElement('span');
+    ripple.classList.add('ripple');
+    const rect = el.getBoundingClientRect();
+    const x = (event.clientX || event.touches?.[0]?.clientX || rect.left + rect.width/2) - rect.left;
+    const y = (event.clientY || event.touches?.[0]?.clientY || rect.top + rect.height/2) - rect.top;
+    ripple.style.left = x + 'px';
+    ripple.style.top = y + 'px';
+    ripple.style.width = ripple.style.height = '20px';
+    el.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 500);
+  }
+
+  item.checked = !item.checked;
+  save();
+
+  if (item.checked) {
+    showToast(`✓ ${item.name} comprado!`);
+    if (items.length > 0 && items.every(i => i.checked)) {
+      setTimeout(celebrate, 300);
+    }
+  }
+}
+
+function deleteItem(id, e) {
+  e.stopPropagation();
+  const el = e.currentTarget.closest('.item');
+  el.classList.add('removing');
+  setTimeout(() => {
+    items = items.filter(i => i.id !== id);
+    save();
+  }, 280);
+}
+
+function clearChecked() {
+  const checkedCount = items.filter(i => i.checked).length;
+  if (checkedCount === 0) {
+    showToast('Nenhum item feito para limpar');
+    return;
+  }
+  items = items.filter(i => !i.checked);
+  save();
+  showToast(`${checkedCount} item${checkedCount > 1 ? 'ns' : ''} removido${checkedCount > 1 ? 's' : ''}`);
+}
+
+// Autocomplete functions
+function openDropdown() {
+  dropdown.classList.add('open');
+}
+
+function closeDropdown() {
+  dropdown.classList.remove('open');
+  activeIndex = -1;
+}
+
+function highlightMatch(text, query) {
+  const idx = text.toLowerCase().indexOf(query.toLowerCase());
+  if (idx === -1) return escapeHtml(text);
+  const before = text.slice(0, idx);
+  const match = text.slice(idx, idx + query.length);
+  const after = text.slice(idx + query.length);
+  return escapeHtml(before) + '<mark>' + escapeHtml(match) + '</mark>' + escapeHtml(after);
+}
+
+function updateSuggestions() {
+  const query = inputName.value.trim();
+  if (query.length < 1) {
+    closeDropdown();
+    return;
+  }
+
+  const qLower = query.toLowerCase();
+
+  // Filter products that match
+  filteredSuggestions = PRODUCT_DB.filter(p =>
+    p.name.toLowerCase().includes(qLower)
+  ).slice(0, 8);
+
+  // Also check items already in the list
+  const existingNames = new Set(items.map(i => i.name.toLowerCase()));
+
+  // Deduplicate
+  const seen = new Set();
+  filteredSuggestions = filteredSuggestions.filter(p => {
+    const key = p.name.toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+
+  if (filteredSuggestions.length === 0) {
+    closeDropdown();
+    return;
+  }
+
+  let html = '';
+  filteredSuggestions.forEach((p, idx) => {
+    const catInfo = CATEGORIES[p.cat];
+    const alreadyInList = existingNames.has(p.name.toLowerCase());
+    html += `
+      <div class="autocomplete-item ${idx === activeIndex ? 'active' : ''}"
+           data-index="${idx}"
+           onmousedown="selectSuggestion(${idx})">
+        <div class="autocomplete-item-icon">${catInfo.icon}</div>
+        <div class="autocomplete-item-text">${highlightMatch(p.name, query)}${alreadyInList ? ' <span style="color:var(--text-muted);font-size:0.75rem;">(na lista)</span>' : ''}</div>
+        <div class="autocomplete-item-cat">${catInfo.name.split(' ')[0]}</div>
+      </div>`;
+  });
+
+  html += '<div class="autocomplete-hint">↵ para adicionar · ↑↓ para navegar</div>';
+  dropdown.innerHTML = html;
+  openDropdown();
+}
+
+function selectSuggestion(idx) {
+  if (idx < 0 || idx >= filteredSuggestions.length) return;
+  const product = filteredSuggestions[idx];
+  inputName.value = product.name;
+  inputCategory.value = product.cat;
+  closeDropdown();
+  inputName.focus();
+  // Move cursor to end
+  inputName.setSelectionRange(inputName.value.length, inputName.value.length);
+}
+
+function autoDetectCategory(name) {
+  const nameLower = name.toLowerCase();
+  const found = PRODUCT_DB.find(p => p.name.toLowerCase() === nameLower);
+  if (found) {
+    inputCategory.value = found.cat;
+  }
+}
+
+// Event listeners for autocomplete
+inputName.addEventListener('input', () => {
+  activeIndex = -1;
+  updateSuggestions();
+  // Try auto-detect category on exact match
+  autoDetectCategory(inputName.value.trim());
+});
+
+inputName.addEventListener('keydown', (e) => {
+  if (!dropdown.classList.contains('open')) {
+    if (e.key === 'Enter') {
+      addItem();
+      return;
+    }
+    return;
+  }
+
+  switch (e.key) {
+    case 'ArrowDown':
+      e.preventDefault();
+      activeIndex = Math.min(activeIndex + 1, filteredSuggestions.length - 1);
+      updateActiveItem();
+      break;
+    case 'ArrowUp':
+      e.preventDefault();
+      activeIndex = Math.max(activeIndex - 1, -1);
+      updateActiveItem();
+      break;
+    case 'Enter':
+      e.preventDefault();
+      if (activeIndex >= 0) {
+        selectSuggestion(activeIndex);
+      } else {
+        addItem();
+      }
+      break;
+    case 'Escape':
+      closeDropdown();
+      break;
+    case 'Tab':
+      closeDropdown();
+      break;
+  }
+});
+
+function updateActiveItem() {
+  const items = dropdown.querySelectorAll('.autocomplete-item');
+  items.forEach((el, idx) => {
+    el.classList.toggle('active', idx === activeIndex);
+  });
+  // Scroll into view
+  if (activeIndex >= 0 && items[activeIndex]) {
+    items[activeIndex].scrollIntoView({ block: 'nearest' });
+  }
+}
+
+inputName.addEventListener('blur', () => {
+  setTimeout(closeDropdown, 150);
+});
+
+inputName.addEventListener('focus', () => {
+  if (inputName.value.trim().length >= 1) {
+    updateSuggestions();
+  }
+});
+
+function render() {
+  const container = document.getElementById('categoriesContainer');
+  const progressFill = document.getElementById('progressFill');
+  const stats = document.getElementById('stats');
+
+  if (items.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">🛒</div>
+        <h3>Lista vazia</h3>
+        <p>Adicione os itens que precisa comprar</p>
+      </div>`;
+    progressFill.style.width = '0%';
+    stats.innerHTML = 'Sua lista está vazia';
+    return;
+  }
+
+  const grouped = {};
+  items.forEach(item => {
+    if (!grouped[item.category]) grouped[item.category] = [];
+    grouped[item.category].push(item);
+  });
+
+  const sortedCats = Object.keys(grouped).sort((a, b) => {
+    return (CATEGORIES[a]?.order || 99) - (CATEGORIES[b]?.order || 99);
+  });
+
+  let html = '';
+  sortedCats.forEach(cat => {
+    const catInfo = CATEGORIES[cat] || CATEGORIES.outros;
+    const catItems = grouped[cat];
+    const checkedInCat = catItems.filter(i => i.checked).length;
+
+    html += `
+      <div class="category">
+        <div class="category-header">
+          <div class="category-icon">${catInfo.icon}</div>
+          <div class="category-name">${catInfo.name}</div>
+          <div class="category-count">${checkedInCat}/${catItems.length}</div>
+        </div>
+        <div class="items-list">`;
+
+    catItems.forEach(item => {
+      html += `
+        <div class="item ${item.checked ? 'checked' : ''}" onclick="toggleItem(${item.id}, event)">
+          <div class="checkbox">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <div class="item-name">${escapeHtml(item.name)}</div>
+          ${item.qty > 1 ? `<div class="item-qty">${item.qty}x</div>` : ''}
+          <button class="item-delete" onclick="deleteItem(${item.id}, event)" title="Remover">×</button>
+        </div>`;
+    });
+
+    html += '</div></div>';
+  });
+
+  container.innerHTML = html;
+
+  const total = items.length;
+  const done = items.filter(i => i.checked).length;
+  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+  progressFill.style.width = pct + '%';
+
+  if (done > 0 && done < total) {
+    progressFill.classList.add('active');
+  } else {
+    progressFill.classList.remove('active');
+  }
+
+  if (done === 0) {
+    stats.innerHTML = `<strong>${total}</strong> item${total > 1 ? 'ns' : ''} na lista`;
+  } else if (done === total) {
+    stats.innerHTML = `🎉 Todos os <strong>${total}</strong> itens comprados!`;
+  } else {
+    stats.innerHTML = `<strong>${done}</strong> de <strong>${total}</strong> comprados · falta ${total - done}`;
+  }
+}
+
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2200);
+}
+
+function celebrate() {
+  const container = document.getElementById('confetti');
+  const colors = ['#d4763a', '#5a8a5c', '#e8c547', '#b85e28', '#7db37f', '#e8a872'];
+
+  for (let i = 0; i < 40; i++) {
+    const conf = document.createElement('div');
+    conf.className = 'confetti';
+    conf.style.left = Math.random() * 100 + '%';
+    conf.style.top = '-10px';
+    conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    conf.style.animationDelay = (Math.random() * 0.5) + 's';
+    conf.style.animationDuration = (1 + Math.random() * 1) + 's';
+    conf.style.width = (6 + Math.random() * 6) + 'px';
+    conf.style.height = (6 + Math.random() * 6) + 'px';
+    conf.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    container.appendChild(conf);
+    setTimeout(() => conf.remove(), 2500);
+  }
+
+  showToast('🎉 Lista completa! Boa compra!');
+}
+
+render();
+
+if ('serviceWorker' in navigator) {
+  const swCode = `
+    const CACHE = 'mercado-v2';
+    self.addEventListener('install', e => {
+      e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./'])));
+      self.skipWaiting();
+    });
+    self.addEventListener('fetch', e => {
+      e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
+    });
+  `;
+  const blob = new Blob([swCode], { type: 'application/javascript' });
+  navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(() => {});
+}
+</script>
+
+</body>
+</html>
